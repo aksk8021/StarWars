@@ -1,117 +1,103 @@
-# ⭐ Star Wars App
+# ⭐ StarWars
 
-An Android application built with **Kotlin** that explores the Star Wars universe — characters, planets, starships, and more using the SWAPI (Star Wars API).
+An Android application built with Kotlin that presents a Star Wars-themed player leaderboard and match history.
 
----
-
----
+The app calculates player points from locally stored match data and lets users view the results of individual players.
 
 ## 🚀 Features
 
-- Browse Star Wars characters, planets, films, starships, and vehicles
-- Clean and intuitive UI inspired by the Star Wars theme
-- Data fetched from the Star Wars public API (SWAPI)
-- Unit tested with dedicated test projects
-
----
+- Display a leaderboard of Star Wars characters.
+- Calculate points from match results (3 points for a win, 1 point for a draw).
+- Sort players by points, with alphabetical ordering for ties.
+- View match history for an individual player.
+- Display opponent details, scores, and match outcomes (Win/Loss/Draw).
+- Load player and match data from local JSON assets.
 
 ## 🛠️ Tech Stack
 
-| Layer | Technology |
+| Component | Technology |
 |---|---|
-| Language | Kotlin (93.9%), Java (6.1%) |
+| Language | Kotlin, Java |
 | Platform | Android |
-| Architecture | MVVM (Model-View-ViewModel) |
-| Networking | Retrofit / OkHttp |
-| Async | Coroutines / LiveData |
-| Testing | JUnit / Espresso |
-
----
+| Architecture | MVVM |
+| UI | XML Layouts, ViewBinding |
+| Lists | RecyclerView |
+| Data Handling | Gson, JSON Assets |
+| Image Loading | Glide |
+| Lifecycle | ViewModel, LiveData |
+| Testing | JUnit, Espresso |
 
 ## 📁 Project Structure
 
-```
+```text
 StarWars/
-├── TestProjects/       # Unit and integration test projects
+├── StarWarsApp/
+│   ├── app/
+│   │   └── src/
+│   │       ├── main/
+│   │       │   ├── assets/
+│   │       │   │   ├── StarWarsPlayers.json
+│   │       │   │   └── StarWarsMatches.json
+│   │       │   ├── java/com/example/testprojects/
+│   │       │   │   ├── activity/
+│   │       │   │   ├── adapter/
+│   │       │   │   ├── data/
+│   │       │   │   ├── utils/
+│   │       │   │   └── viewmodel/
+│   │       │   └── res/
+│   │       ├── test/
+│   │       └── androidTest/
+│   ├── gradle/
+│   ├── build.gradle.kts
+│   ├── settings.gradle.kts
+│   ├── gradlew
+│   └── gradlew.bat
 ├── .gitignore
 └── README.md
 ```
-
----
 
 ## ⚙️ Getting Started
 
 ### Prerequisites
 
-- Android Studio Hedgehog or later
-- Android SDK 21+
-- Kotlin 1.9+
+- Android Studio
+- Android SDK 34 or later
 
 ### Installation
 
-1. **Clone the repository**
+1. Clone the repository:
+
    ```bash
    git clone https://github.com/aksk8021/StarWars.git
    ```
 
-2. **Open in Android Studio**
-   - File → Open → Select the cloned folder
-
-3. **Sync Gradle**
-   - Click "Sync Now" when prompted
-
-4. **Run the app**
-   - Connect a device or start an emulator
-   - Click ▶ Run
-
----
-
-## 🌐 API Reference
-
-This app uses the Star Wars API (SWAPI), a free public REST API.
-
-Example endpoint:
-```
-GET https://swapi.dev/api/people/1/
-```
-
----
+2. Open the `StarWarsApp` directory in Android Studio.
+3. Allow Gradle to sync.
+4. Connect an Android device or start an emulator.
+5. Build and run the application.
 
 ## 🧪 Testing
 
-Test projects are located in the `TestProjects/` directory.
+Run unit tests from the `StarWarsApp` directory:
 
-To run tests:
 ```bash
-./gradlew test          # Unit tests
-./gradlew connectedTest # Instrumented tests
+./gradlew test
 ```
 
----
+Run instrumented Android tests:
 
-## 🤝 Contributing
+```bash
+./gradlew connectedAndroidTest
+```
 
-Contributions are welcome!
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is open-source. Feel free to use and modify it.
-
----
+On Windows, use `gradlew.bat` instead of `./gradlew`.
 
 ## 👤 Author
 
-**aksk8021**  
+**aksk8021**
+
 GitHub: [@aksk8021](https://github.com/aksk8021)
 
 ---
 
-> *"May the Force be with you."* ⚔️
+*May the Force be with you.*

@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TestProjects"
+rootProject.name = "StarWarsApp"
 include(":app")
